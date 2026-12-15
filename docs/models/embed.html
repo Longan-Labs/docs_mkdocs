@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Longan Labs 3D</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; height:100vh; display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+    background:radial-gradient(ellipse,#fff,#f3f5f6); color:#192329;
+    font:14px/1.4 system-ui,sans-serif; overflow:hidden }
+  header { display:flex; gap:9px; align-items:center; padding:8px 10px 0 14px }
+  strong { flex:1; font-weight:600 }
+  span { padding:2px 6px; border-radius:4px; font-size:12px; font-weight:750; background:#ffc100 }
+  button { width:38px; height:38px; background:white; border:1px solid #ced5d9;
+    color:inherit; border-radius:7px; cursor:pointer; padding:8px }
+  button:hover,button:focus-visible { border-color:#00646a; color:#00646a }
+  button:disabled { opacity:.5; cursor:default }
+  model-viewer { width:100%; height:100%; --progress-bar-color:#00646a }
+  footer { font-size:13px; text-align:center; color:#46545c; padding:6px 12px 12px }
+  @media(max-width:360px) { header { font-size:13px; gap:6px; padding-left:9px } }
+</style>
+</head>
+<body>
+<header>
+  <span>3D</span><strong>Longan Labs</strong>
+  <button type="button" id="reset" disabled aria-label="Reset view">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>
+  </button>
+  <button type="button" id="fullscreen" hidden aria-label="Full screen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+  </button>
+</header>
+<model-viewer camera-controls touch-action="pan-y" camera-orbit="-25deg 40deg auto"
+  shadow-intensity="0.65" interaction-prompt="none"></model-viewer>
+<footer role="status">Loading model…</footer>
+<script type="module">
+  const models = new Map([
+    ['1030009', ['CANBed FD V1.2c', './1030009/CANBed_FD_V1.2c-color-red.glb']],
+    ['1030012', ['CAN FD Shield V2', './1030012/CAN-FD-Shield_V2-color-matte-black.glb']],
+    ['1030017', ['I2C CAN Bus Module', './1030017/I2C_CAN-color-blue.glb']],
+    ['1030018', ['CANBed RP2040 V1.1', './1030018/CANBed2040_V1.1-color-blue.glb']]
+  ]);
+  const labels = new Map([
+    ['en', ["Loading model…","Drag to rotate. Scroll or pinch to zoom.","Preview unavailable. Download the GLB file to view the model.","Reset view","Full screen","Exit full screen"]],
+    ['zh', ["模型加载中…","拖动旋转，滚动鼠标滚轮或双指缩放。","无法预览，请下载 GLB 文件查看模型。","重置视角","全屏","退出全屏"]],
+    ['fr', ["Chargement du modèle…","Faites glisser pour tourner. Utilisez la molette ou pincez pour zoomer.","Aperçu indisponible. Téléchargez le fichier GLB pour voir le modèle.","Réinitialiser la vue","Plein écran","Quitter le plein écran"]],
+    ['de', ["Modell wird geladen…","Zum Drehen ziehen. Mit dem Mausrad oder zwei Fingern zoomen.","Vorschau nicht verfügbar. Laden Sie die GLB-Datei herunter, um das Modell anzusehen.","Ansicht zurücksetzen","Vollbild","Vollbild beenden"]],
+    ['es', ["Cargando modelo…","Arrastra para girar. Usa la rueda del ratón o dos dedos para ampliar.","Vista previa no disponible. Descarga el archivo GLB para ver el modelo.","Restablecer vista","Pantalla completa","Salir de pantalla completa"]],
+    ['it', ["Caricamento del modello…","Trascina per ruotare. Usa la rotellina o due dita per lo zoom.","Anteprima non disponibile. Scarica il file GLB per visualizzare il modello.","Ripristina vista","Schermo intero","Esci da schermo intero"]],
+    ['ja', ["モデルを読み込んでいます…","ドラッグで回転し、スクロールまたはピンチで拡大・縮小できます。","プレビューを利用できません。GLB ファイルをダウンロードしてご覧ください。","視点をリセット","全画面表示","全画面表示を終了"]]
+  ]);
+  const params = new URLSearchParams(location.search);
+  const lang = labels.has(params.get('lang')) ? params.get('lang') : 'en';
+  document.documentElement.lang = lang;
+  const [loading, help, error, resetLabel, expand, collapse] = labels.get(lang);
+  const board = models.get(params.get('sku'));
+  const viewer = document.querySelector('model-viewer');
+  const status = document.querySelector('footer');
+  const reset = document.querySelector('#reset');
+  const fullscreen = document.querySelector('#fullscreen');
+  function label(button, text) {
+    button.title = text;
+    button.setAttribute('aria-label', text);
+  }
+  label(reset, resetLabel);
+  if (document.fullscreenEnabled) {
+    fullscreen.hidden = false;
+    label(fullscreen, expand);
+    fullscreen.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch { fullscreen.hidden = true; }
+    };
+    document.addEventListener('fullscreenchange', () => {
+      label(fullscreen, document.fullscreenElement ? collapse : expand);
+    });
+  }
+  reset.onclick = () => {
+    viewer.cameraTarget = 'auto';
+    viewer.fieldOfView = 'auto';
+    viewer.cameraOrbit = '-25deg 40deg auto';
+    viewer.jumpCameraToGoal();
+  };
+  async function load() {
+    try {
+      await import('./model-viewer-4.1.0.min.js');
+      viewer.addEventListener('load', () => {
+        reset.disabled = false;
+        status.textContent = help;
+      });
+      viewer.addEventListener('error', () => { status.textContent = error; });
+      viewer.src = board[1];
+    } catch { status.textContent = error; }
+  }
+  if (board) {
+    document.title = viewer.alt = document.querySelector('strong').textContent = board[0];
+    status.textContent = loading;
+    // The store renders separate desktop and mobile descriptions. Load only the visible frame.
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        load();
+      }
+    });
+    observer.observe(viewer);
+  } else status.textContent = error;
+</script>
+</body>
+</html>
