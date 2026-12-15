@@ -26,7 +26,7 @@
         ] %}
           {% for guide in nav.pages if guide.file.src_uri == sku ~ '.md' %}
             <div class="ll-board">
-              <a href="{{ guide.url | url }}"><img src="{{ ('images/' ~ sku ~ '/' ~ photo) | url }}" alt="">CANBed {{ name }}</a>
+              <a href="{{ guide.url | url }}"><img src="{{ ('images/' ~ sku ~ '/' ~ photo) | url }}" alt="CANBed {{ name }}">CANBed {{ name }}</a>
               <div>
                 <a href="{{ guide.url | url }}#{{ setup }}">{{ ui.get('Arduino setup', 'Arduino setup') }}</a>
                 <a href="{{ guide.url | url }}#pin-out">{{ ui.get('Pinout', 'Pinout') }}</a>

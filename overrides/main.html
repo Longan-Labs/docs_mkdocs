@@ -1,7 +1,28 @@
 {% extends "base.html" %}
 
+{% block htmltitle %}
+  {% if seo %}<title>{{ seo.title | e }} - {{ config.site_name | e }}</title>{% else %}{{ super() }}{% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
+  {% if seo %}
+    <meta property="og:type" content="{{ 'article' if seo.guide else 'website' }}">
+    <meta property="og:site_name" content="{{ config.site_name | e }}">
+    <meta property="og:url" content="{{ seo.url | e }}">
+    <meta property="og:title" content="{{ seo.title | e }}">
+    <meta property="og:description" content="{{ seo.description | e }}">
+    <meta name="twitter:card" content="{{ 'summary_large_image' if seo.schema.image else 'summary' }}">
+    <meta name="twitter:title" content="{{ seo.title | e }}">
+    <meta name="twitter:description" content="{{ seo.description | e }}">
+    {% if seo.schema.image %}
+      <meta property="og:image" content="{{ seo.schema.image | e }}">
+      <meta name="twitter:image" content="{{ seo.schema.image | e }}">
+    {% endif %}
+    <script type="application/ld+json">{{ seo.schema | tojson }}</script>
+  {% elif config.extra.edition and config.use_directory_urls %}
+    <meta name="robots" content="noindex,follow">
+  {% endif %}
   {% if editions %}
     {% for code, edition in editions.items() %}
       <link rel="alternate" hreflang="{{ edition.tag }}" href="{{ edition.canonical }}">
@@ -13,8 +34,20 @@
 {% endblock %}
 
 {% block content %}
+  {% if seo and seo.crumbs %}
+    <nav class="ll-crumbs" aria-label="{{ config.extra.ui['Product guides'] | e }}">
+      {% for crumb in seo.crumbs %}
+        {% if loop.last %}
+          <span aria-current="page">{{ crumb.name | e }}</span>
+        {% else %}
+          <a href="{{ crumb.href | e }}">{{ crumb.name | e }}</a>
+          <span aria-hidden="true">›</span>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  {% endif %}
   {% if editions and config.extra.edition != 'en' and page.file.src_uri != 'license.md' %}
-    <aside class="ll-translation">
+    <div class="ll-translation" data-nosnippet>
       {{ config.extra.ui.Draft }}
       <a href="{{ editions.en.href }}" data-lang-link="en">{{ config.extra.ui.Original }}</a>
       {% if page.file.name in ['1030008', '1030009', '1030018', '1030019'] %}
@@ -26,7 +59,7 @@
       {% elif page.file.name == 'lora_e5' %}
         <p>{{ config.extra.ui['Sensitivity discrepancy'] }}</p>
       {% endif %}
-    </aside>
+    </div>
   {% endif %}
   {{ super() }}
 {% endblock %}

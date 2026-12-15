@@ -13,6 +13,7 @@ from mkdocs.config import load_config
 from mkdocs.plugins import BasePlugin
 from mkdocs.structure.files import InclusionLevel
 from phrases import blocks, arrange
+from guide_seo import GuideSEO
 
 LANGS = dict(en="English", zh="简体中文", fr="Français", de="Deutsch",
              es="Español", it="Italiano", ja="日本語")
@@ -43,6 +44,7 @@ class Edition(BasePlugin):
         self.lang = lang
         self.base = base
         self.ui = messages(lang)
+        self.seo = GuideSEO(lang, LANGS, self.ui)
         self.text = {}
         self.phrases = {}
         if lang != "en":
@@ -65,6 +67,8 @@ class Edition(BasePlugin):
                     self.guides.add(entries)
                 else:
                     self.guides.update(next(iter(item.values())) for item in entries)
+        if {Path(guide).stem for guide in self.guides} != set(self.seo.copy):
+            raise ValueError("Check guide coverage in i18n/seo.txt")
         if self.lang != "en":
             config.site_description = self.ui["Find pinouts, setup instructions and example code for your hardware."]
 
@@ -85,12 +89,16 @@ class Edition(BasePlugin):
             page.title = self.ui.get(page.title, page.title)
 
     def on_page_content(self, html, *, page, **kwargs):
+        if page.file.src_uri not in self.guides:
+            page.meta["search"] = {"exclude": True}
+            return html
+        if page.file.src_uri == "1030011.md":
+            page.title = self.seo.name(page)
         if self.lang == "en" or page.file.src_uri == "license.md":
             return html
         doc = BeautifulSoup(html, "html.parser")
         if page.is_homepage:
             page.meta["title"] = self.ui["Longan Labs documentation"]
-            page.meta["description"] = self.ui["Find pinouts, setup instructions and example code for your hardware."]
             for paragraph, key in zip((p for p in doc.find_all("p") if p.get_text(strip=True)), ["For help", "Report a correction", "Built with", "Copyright", "Third-party content"], strict=True):
                 # Insert the original links without parsing translated text as markup.
                 links = paragraph.find_all("a")
@@ -100,8 +108,6 @@ class Edition(BasePlugin):
                 for part in re.split(r"(\{\d\})", self.ui[key]):
                     paragraph.append(links[int(part[1])] if re.fullmatch(r"\{\d\}", part) else part)
         else:
-            page.meta["title"] = page.title + " · " + self.ui["Product guides"]
-            page.meta["description"] = page.title + " — " + self.ui["Find pinouts, setup instructions and example code for your hardware."]
             for link in doc.select('a[href^="https://longan-labs.cc/products/"]'):
                 link["href"] = link["href"].replace(".cc/products/", f".cc/{self.lang}/products/")
             for nav in doc.select("nav.ll-shortcuts"):
@@ -156,16 +162,32 @@ class Edition(BasePlugin):
             links[code] = dict(name=name, href=href, canonical=self.base + path,
                                tag="zh-Hans" if code == "zh" else code)
         context["editions"] = links
+        if context["config"].use_directory_urls:
+            context["seo"] = self.seo.context(page, links, self.base + prefix(self.lang),
+                                               context["config"].site_name)
 
 
-def combine_maps(output):
+def combine_maps(output, canonical_urls):
     file = output / "sitemap.xml"
     tree = ET.parse(file)
     for code in list(LANGS)[1:]:
         tree.getroot().extend(ET.parse(output / code / "sitemap.xml").getroot())
     ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
-    tree.write(file, encoding="utf-8", xml_declaration=True)
-    file.with_suffix(".xml.gz").write_bytes(gzip.compress(file.read_bytes(), mtime=0))
+    def save(tree, path):
+        # MkDocs otherwise advertises today's build date as the content date.
+        for entry in list(tree.getroot()):
+            if entry.findtext("{*}loc") not in canonical_urls:
+                tree.getroot().remove(entry)
+            else:
+                for stamp in entry.findall("{*}lastmod"):
+                    entry.remove(stamp)
+        tree.write(path, encoding="utf-8", xml_declaration=True)
+        path.with_suffix(".xml.gz").write_bytes(gzip.compress(path.read_bytes(), mtime=0))
+
+    save(tree, file)
+    for code in list(LANGS)[1:]:
+        local = output / code / "sitemap.xml"
+        save(ET.parse(local), local)
 
 
 def main():
@@ -174,6 +196,7 @@ def main():
     args = parser.parse_args()
     output = ROOT / "build" / ("preview" if args.offline else "international")
     config_path = str(ROOT / ("offline.yml" if args.offline else "mkdocs.yml"))
+    canonical_urls = set()
     for lang in LANGS:
         config = load_config(config_path, strict=True, site_dir=str(output / prefix(lang)))
         base = config.site_url
@@ -183,10 +206,17 @@ def main():
         config.plugins.on_startup(command="build", dirty=False)
         try:
             build(config)
+            for slug in config.plugins["edition"].seo.copy:
+                tail = "" if slug == "index" else slug + "/"
+                canonical_urls.add(config.site_url + tail)
         finally:
             config.plugins.on_shutdown()
         print(lang, config.site_dir, flush=True)
-    combine_maps(output)
+    if not args.offline:
+        combine_maps(output, canonical_urls)
+        (output / "robots.txt").write_text(
+            f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n", encoding="utf8"
+        )
 
 
 if __name__ == "__main__":
