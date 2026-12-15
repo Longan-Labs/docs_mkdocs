@@ -42,7 +42,12 @@
     ['1030009', ['CANBed FD V1.2c', './1030009/CANBed_FD_V1.2c-color-red.glb']],
     ['1030012', ['CAN FD Shield V2', './1030012/CAN-FD-Shield_V2-color-matte-black.glb']],
     ['1030017', ['I2C CAN Bus Module', './1030017/I2C_CAN-color-blue.glb']],
-    ['1030018', ['CANBed RP2040 V1.1', './1030018/CANBed2040_V1.1-color-blue.glb']]
+    ['1030018', ['CANBed RP2040 V1.1', './1030018/CANBed2040_V1.1-color-blue.glb']],
+    ["105100001", ["XIAO CAN Bus · MCP2515", "./105100001/XIAO_CAN-color-matte-black.glb"]],
+    ["104030107", ["XIAO RGB Matrix · 6 × 10", "./104030107/XIAO_MATRIX-color-matte-black.glb", "80deg 149deg auto"]],
+    ["101021092", ["Grove SGP41 · VOC & NOx", "./101021092/Grove-SGP41-color-blue.glb"]],
+    ["101021093", ["Grove NFC · ST25DV64", "./101021093/Grove-NFC-ST25DV64-color-blue.glb"]],
+    ["101021096", ["Grove D7S", "./101021096/GROVE-D7S-color-blue.glb"]]
   ]);
   const labels = new Map([
     ['en', ["Loading model…","Drag to rotate. Scroll or pinch to zoom.","Preview unavailable. Download the GLB file to view the model.","Reset view","Full screen","Exit full screen"]],
@@ -83,7 +88,7 @@
   reset.onclick = () => {
     viewer.cameraTarget = 'auto';
     viewer.fieldOfView = 'auto';
-    viewer.cameraOrbit = '-25deg 40deg auto';
+    viewer.cameraOrbit = board[2] || '-25deg 40deg auto';
     viewer.jumpCameraToGoal();
   };
   async function load() {
@@ -98,6 +103,7 @@
     } catch { status.textContent = error; }
   }
   if (board) {
+    if (board[2]) viewer.setAttribute('camera-orbit', board[2]);
     document.title = viewer.alt = document.querySelector('strong').textContent = board[0];
     status.textContent = loading;
     // The store renders separate desktop and mobile descriptions. Load only the visible frame.
