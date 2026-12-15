@@ -362,7 +362,7 @@ Hardwares:
 #define LORAWAN_NWK_KEY                                    2B,7E,15,16,28,AE,D2,A6,AB,F7,15,88,09,CF,4F,3C
 ```
 
-![](https://github.com/seeed-lora/LoRa-E5-LoRaWAN-End-Node/blob/master/Doc/key.png?raw=true)
+![LoRa-E5, STM32CubeWL 1.0.0, se-identity.h](images/recovered/lora_e5-key.png)
 
 - The default LoRaWAN Region is `EU868`, you can modify it, by setting the macro definition `ACTIVE_REGION` in `LoRaWAN/App/lora_app.h`
 
