@@ -4,6 +4,11 @@ name: CANBED - ESP32 VERSION
 ---
 
 
+!!! warning ll-discontinued "Discontinued"
+    This product is no longer in regular production. This guide remains available for existing users.
+
+    We offer small-batch production for orders of **100 units or more**. Email [info@longan-labs.cc](mailto:info@longan-labs.cc) for a quote.
+
 ## ***Introduction***
 --------------------------
 

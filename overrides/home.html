@@ -42,7 +42,11 @@
           <ul>
             {% for guide in group.children %}
               {% set code = guide.file.name %}
-              <li><a href="{{ guide.url | url }}"><span>{{ guide.title | e }}</span>
+              <li><a href="{{ guide.url | url }}"><span>{{ guide.title | e }}
+                {% if group.title != 'Cards' and 'll-discontinued' in guide.content %}
+                  <span class="ll-status">Discontinued</span>
+                {% endif %}
+              </span>
                 {% if code.isdigit() %}<small>{{ code }}</small>{% endif %}
               </a></li>
             {% endfor %}

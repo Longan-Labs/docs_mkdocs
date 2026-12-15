@@ -109,6 +109,14 @@
   font-size: .75rem;
   vertical-align: middle;
 }
+#ll-list li .ll-status {
+  display: block;
+  width: fit-content;
+  margin: .15rem 0 0;
+  padding: .08rem .35rem;
+  font-size: .65rem;
+  font-weight: 600;
+}
 .md-typeset .admonition.ll-discontinued {
   background: #fff5e8;
   color: #52220a;
@@ -123,6 +131,11 @@
 }
 .md-typeset .ll-discontinued > .admonition-title::before {
   background-color: white;
+}
+.md-typeset .ll-discontinued a[href^="mailto:"] {
+  color: #00585d;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 52rem) {
   #ll-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }

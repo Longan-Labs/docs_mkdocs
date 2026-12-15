@@ -1,4 +1,9 @@
 
+!!! warning ll-discontinued "Discontinued"
+    This product is no longer in regular production. This guide remains available for existing users.
+
+    We offer small-batch production for orders of **100 units or more**. Email [info@longan-labs.cc](mailto:info@longan-labs.cc) for a quote.
+
 ![](https://raw.githubusercontent.com/Longan-Labs/lora_e5_can_res/main/images/102991697_Feature-02.png)
 
 LoRa-E5 CAN FD Development Kit is a compact development toolset for you to unlock the powerful performance of the [LoRa-E5 STM32WLE5JC](https://www.seeedstudio.com/LoRa-E5-Wireless-Module-p-4745.html) as well as CAN FD and RS485 communication. We also provide a simple waterproof case and solar charging interface, you can easily make a sensor node placed outdoors.
