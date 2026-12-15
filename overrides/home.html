@@ -1,0 +1,54 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <div class="ll-home">
+    <section class="ll-intro" aria-labelledby="documentation-for-longan-labs">
+      <h1 id="documentation-for-longan-labs">Longan Labs documentation</h1>
+      <p>Find pinouts, setup instructions and example code for your hardware.</p>
+      <div id="ll-filter" hidden>
+        <label for="ll-query">Find by model or SKU</label>
+        <input id="ll-query" type="search" placeholder="CANBed or 1030018" autocomplete="off" aria-controls="ll-list">
+        <span role="status" id="ll-count"></span>
+      </div>
+    </section>
+
+    <section id="ll-featured" aria-labelledby="canbed">
+      <h2 id="canbed">CANBed quick start</h2>
+      <div class="ll-boards">
+        {% for sku, name, photo, setup in [
+          ('1030018', 'RP2040', 'main.png', 'getting-started-with-arduino-ide'),
+          ('1030008', 'V1', 'db9.jpg', 'getting-started'),
+          ('1030009', 'FD', 'db9.jpg', 'getting-started')
+        ] %}
+          {% for guide in nav.pages if guide.file.src_uri == sku ~ '.md' %}
+            <div class="ll-board">
+              <a href="{{ guide.url | url }}"><img src="{{ ('images/' ~ sku ~ '/' ~ photo) | url }}" alt="">CANBed {{ name }}</a>
+              <div>
+                <a href="{{ guide.url | url }}#{{ setup }}">Arduino setup</a>
+                <a href="{{ guide.url | url }}#pin-out">Pinout</a>
+              </div>
+            </div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <div id="ll-list">
+      {% for group in nav if group.is_section %}
+        <section>
+          <h2 id="{{ group.title | lower | replace(' ', '-') }}">{{ group.title | e }}</h2>
+          <ul>
+            {% for guide in group.children %}
+              {% set code = guide.file.name %}
+              <li><a href="{{ guide.url | url }}"><span>{{ guide.title | e }}</span>
+                {% if code.isdigit() %}<small>{{ code }}</small>{% endif %}
+              </a></li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
+    {{ page.content }}
+  </div>
+  <script src="{{ 'javascripts/product-filter.js' | url }}" defer></script>
+{% endblock %}

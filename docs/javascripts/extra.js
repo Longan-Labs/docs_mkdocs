@@ -1,5 +1,5 @@
 /* add ACAD View JS Script */
-  if(!document.getElementById("acac-script")){
+  if (document.querySelector(".altium-ecad-viewer") && !document.getElementById("acad-script")) {
     const acadScript = document.createElement("script");
     acadScript.id = "acad-script";
     acadScript.setAttribute("async","async");
