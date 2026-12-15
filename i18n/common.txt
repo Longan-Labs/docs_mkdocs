@@ -1,0 +1,124 @@
+# English key or label|简体中文|Français|Deutsch|Español|Italiano|日本語
+UART discrepancy|英文参数表写的是 9600，命令说明写的是 9600kb/s。两处单位不一致，请核对所用固件的 UART 配置。|Le tableau anglais indique 9600 et la description de la commande 9600kb/s. Vérifiez le réglage UART du micrologiciel.|Die englische Tabelle nennt 9600, die Befehlsbeschreibung 9600kb/s. Prüfen Sie die UART-Einstellung Ihrer Firmware.|La tabla en inglés indica 9600 y la descripción del comando, 9600kb/s. Comprueba la configuración UART del firmware.|La tabella inglese indica 9600 e la descrizione del comando riporta 9600kb/s. Verifica la configurazione UART del firmware.|英語版の表には 9600、コマンド説明には 9600kb/s と記載されています。ファームウェアの UART 設定をご確認ください。
+Sensitivity discrepancy|英文简介中灵敏度范围的一端为 -116.5 dBm，规格表写成 116.5 dBm。请根据模块数据手册核实符号。|L’introduction anglaise indique -116.5 dBm et le tableau 116.5 dBm. Vérifiez le signe dans la fiche technique du module.|Die englische Einleitung nennt -116.5 dBm, die Tabelle 116.5 dBm. Prüfen Sie das Vorzeichen im Datenblatt des Moduls.|La introducción en inglés indica -116.5 dBm y la tabla, 116.5 dBm. Confirma el signo en la ficha técnica del módulo.|L’introduzione inglese indica -116.5 dBm e la tabella 116.5 dBm. Verifica il segno nella scheda tecnica del modulo.|英語版の概要では受信感度が -116.5 dBm、仕様表では 116.5 dBm です。符号はモジュールのデータシートでご確認ください。
+Analog discrepancy|英文简介写有 3 路模拟输入，引脚表列出 4 路。请先核对对应硬件版本的原理图。|L’introduction anglaise indique 3 entrées analogiques, le brochage en indique 4. Vérifiez le schéma de votre révision.|Die englische Einleitung nennt 3 Analogeingänge, die Pinbelegung 4. Prüfen Sie den Schaltplan Ihrer Platinenversion.|La introducción en inglés indica 3 entradas analógicas y la tabla de pines indica 4. Consulta el esquema de tu revisión.|L’introduzione inglese indica 3 ingressi analogici, la piedinatura ne indica 4. Controlla lo schema della tua revisione.|英語版ではアナログ入力が概要で 3 系統、ピン配置で 4 系統となっています。基板のリビジョンに合った回路図をご確認ください。
+Digital discrepancy|数字 I/O 数量也不一致，简介为 8 路，引脚表为 7 路。|Les E/S numériques diffèrent aussi, avec 8 dans l’introduction et 7 dans le brochage.|Auch die Anzahl digitaler I/Os weicht ab, mit 8 in der Einleitung und 7 in der Pinbelegung.|También difieren las E/S digitales, con 8 en la introducción y 7 en la tabla.|Anche il numero di I/O digitali differisce, con 8 nell’introduzione e 7 nella piedinatura.|デジタル I/O も概要では 8 系統、ピン配置では 7 系統です。
+Longan Labs documentation|Longan Labs 技术文档|Documentation Longan Labs|Longan Labs Dokumentation|Documentación de Longan Labs|Documentazione Longan Labs|Longan Labs 技術ドキュメント
+Product guides|产品指南|Guides produits|Produkthandbücher|Guías de productos|Guide dei prodotti|製品ガイド
+Find pinouts, setup instructions and example code for your hardware.|查找开发板和模块的引脚定义、配置步骤与示例代码。|Retrouvez les brochages, les étapes de configuration et les exemples de code de votre matériel.|Hier finden Sie Pinbelegungen, Anleitungen zur Einrichtung und Codebeispiele für Ihre Hardware.|Consulta la distribución de pines, los pasos de configuración y ejemplos de código para tu dispositivo.|Consulta la piedinatura, le istruzioni di configurazione e gli esempi di codice per il tuo dispositivo.|お使いの製品のピン配置、設定手順、サンプルコードを確認できます。
+Find by model or SKU|按型号或 SKU 查找|Rechercher par modèle ou SKU|Nach Modell oder SKU suchen|Buscar por modelo o SKU|Cerca per modello o SKU|型番または SKU で検索
+CANBed or 1030018|CANBed 或 1030018|CANBed ou 1030018|CANBed oder 1030018|CANBed o 1030018|CANBed o 1030018|CANBed または 1030018
+CANBed quick start|CANBed 快速入门|Démarrage rapide de CANBed|Schnelleinstieg mit CANBed|Inicio rápido con CANBed|Guida rapida a CANBed|CANBed クイックスタート
+Arduino setup|Arduino 配置|Configuration Arduino|Arduino einrichten|Configuración de Arduino|Configurazione di Arduino|Arduino の設定
+Pinout|引脚定义|Brochage|Pinbelegung|Distribución de pines|Piedinatura|ピン配置
+Arduino library|Arduino 库|Bibliothèque Arduino|Arduino-Bibliothek|Biblioteca de Arduino|Libreria Arduino|Arduino ライブラリ
+Downloads|资料下载|Téléchargements|Downloads|Descargas|Download|ダウンロード
+CAN bus|CAN 总线|Bus CAN|CAN-Bus|Bus CAN|Bus CAN|CAN バス
+Electronics|电子模块|Électronique|Elektronik|Electrónica|Elettronica|電子モジュール
+Cards|Cards 系列|Série Cards|Cards-Serie|Serie Cards|Serie Cards|Cards シリーズ
+Cards System Summary|Cards 系统概览|Présentation du système Cards|Überblick über das Cards-System|Resumen del sistema Cards|Panoramica del sistema Cards|Cards システムの概要
+Discontinued|已停产|Production arrêtée|Eingestellt|Descatalogado|Fuori produzione|生産終了
+This product is no longer in regular production. This guide remains available for existing users.|本产品已停止常规生产。我们保留这份指南，供现有用户查阅。|La production en série de ce produit a cessé. Ce guide reste disponible pour les utilisateurs actuels.|Die Serienproduktion dieses Produkts wurde eingestellt. Diese Anleitung bleibt für bisherige Nutzer verfügbar.|Ha finalizado la producción en serie de este producto. La guía sigue disponible para los usuarios actuales.|La produzione in serie di questo prodotto è terminata. La guida resta disponibile per chi lo utilizza.|この製品の通常生産は終了しました。引き続きご利用の方向けに本ガイドを公開しています。
+Regular production has ended for the entire Longan Cards series. This guide remains available for existing users.|Longan Cards 全系列已停止常规生产。我们保留这份指南，供现有用户查阅。|La production en série de toute la gamme Longan Cards a cessé. Ce guide reste disponible pour les utilisateurs actuels.|Die Serienproduktion der gesamten Longan Cards-Reihe wurde eingestellt. Diese Anleitung bleibt für bisherige Nutzer verfügbar.|Ha finalizado la producción en serie de toda la gama Longan Cards. La guía sigue disponible para los usuarios actuales.|La produzione in serie di tutta la gamma Longan Cards è terminata. La guida resta disponibile per chi la utilizza.|Longan Cards 全シリーズの通常生産は終了しました。引き続きご利用の方向けに本ガイドを公開しています。
+Batch quote|可按需小批量生产，100 件起（含 100 件）。询价请发邮件至 {0}。|Nous proposons de petites séries à partir de 100 unités. Pour un devis, écrivez à {0}.|Kleinserien sind ab 100 Stück möglich. Angebote erhalten Sie unter {0}.|Fabricamos lotes pequeños a partir de 100 unidades. Solicita un presupuesto en {0}.|Produciamo piccoli lotti a partire da 100 unità. Per un preventivo scrivi a {0}.|100 個以上の小ロット生産を承ります。お見積もりは {0} までご連絡ください。
+No products found. Try a shorter name or use the site search above.|没有匹配的产品。请缩短关键词或使用顶部的全文搜索。|Aucun produit trouvé. Essayez un nom plus court ou utilisez la recherche en haut de page.|Keine Treffer. Versuchen Sie einen kürzeren Namen oder die Suche oben auf der Seite.|No se encontraron productos. Prueba con un nombre más corto o usa el buscador superior.|Nessun prodotto trovato. Prova un nome più breve o usa la ricerca in alto.|製品が見つかりません。名前を短くするか、上部のサイト内検索をお試しください。
+product|个产品|produit|Produkt|producto|prodotto|件
+products|个产品|produits|Produkte|productos|prodotti|件
+Support and contributions|技术支持与文档反馈|Assistance et contributions|Support und Mitarbeit|Soporte y contribuciones|Assistenza e contributi|サポートとフィードバック
+For help|如需帮助，请发邮件至 {0}，注明产品型号、硬件版本、软件版本和错误信息。|Pour obtenir de l’aide, écrivez à {0} en précisant le modèle, la révision de la carte, la version du logiciel et le message d’erreur.|Schreiben Sie an {0} und nennen Sie Modell, Platinenversion, Softwareversion und Fehlermeldung.|Para obtener ayuda, escribe a {0} e indica el modelo, la revisión de la placa, la versión del software y el mensaje de error.|Per assistenza scrivi a {0} indicando modello, revisione della scheda, versione del software ed errore riscontrato.|サポートをご希望の場合は、型番、基板のリビジョン、ソフトウェアのバージョン、エラー内容を {0} にお送りください。
+Report a correction|如需纠错，请{0}，附上页面网址和修改建议。欢迎分享示例、照片和译文。|Pour signaler une erreur, {0} avec l’URL et la correction proposée. Exemples, photos et traductions sont les bienvenus.|Für Korrekturen {0} und geben Sie die URL und den Änderungsvorschlag an. Wir freuen uns auch über Beispiele, Fotos und Übersetzungen.|Para sugerir una corrección, {0} con la URL y el cambio propuesto. Agradecemos ejemplos, fotos y traducciones.|Per proporre una correzione, {0} con l’URL e la modifica suggerita. Sono benvenuti esempi, foto e traduzioni.|修正のご提案は、ページの URL と変更内容を添えて{0}。使用例、写真、翻訳も歓迎します。
+open an issue|在 GitHub 提交问题|ouvrez un ticket|erstellen Sie ein Issue|abre una incidencia|apri una segnalazione|GitHub でご報告ください
+Built with|本站使用 {0} 构建。|Ce site utilise {0}.|Diese Website verwendet {0}.|Este sitio utiliza {0}.|Questo sito utilizza {0}.|このサイトは {0} を使用しています。
+License|许可协议|Licence|Lizenz|Licencia|Licenza|ライセンス
+Copyright|版权所有 © 2016–2017 Longan Labs。产品文档及相关图片采用 {0} 许可。另见 {1}。|Copyright © 2016–2017 Longan Labs. La documentation produit et les images associées sont sous licence {0}. Voir aussi la {1}.|Copyright © 2016–2017 Longan Labs. Produktdokumentation und zugehörige Bilder stehen unter {0}. Siehe auch die {1}.|Copyright © 2016–2017 Longan Labs. La documentación y las imágenes de los productos se distribuyen bajo la licencia {0}. Consulta también la {1}.|Copyright © 2016–2017 Longan Labs. La documentazione dei prodotti e le relative immagini sono distribuite con licenza {0}. Vedi anche la {1}.|Copyright © 2016–2017 Longan Labs。製品ドキュメントと関連画像には {0} が適用されます。{1} もご覧ください。
+MIT license|MIT 许可证|licence MIT|MIT-Lizenz|licencia MIT|licenza MIT|MIT ライセンス
+Third-party content|第三方数据手册、软件示例和其他资源遵循各自的许可协议。所有商标均归各自所有者所有。|Les fiches techniques, exemples de logiciels et autres ressources de tiers restent soumis à leurs licences respectives. Les marques appartiennent à leurs propriétaires respectifs.|Für Datenblätter, Softwarebeispiele und andere Ressourcen Dritter gelten die jeweiligen Lizenzen. Alle Marken gehören ihren jeweiligen Inhabern.|Las fichas técnicas, los ejemplos de software y los demás recursos de terceros se rigen por sus propias licencias. Las marcas pertenecen a sus respectivos titulares.|Le schede tecniche, gli esempi software e le altre risorse di terzi restano soggetti alle rispettive licenze. I marchi appartengono ai rispettivi proprietari.|第三者のデータシート、ソフトウェア例、その他の資料には各提供元のライセンスが適用されます。商標はそれぞれの権利者に帰属します。
+Original|英文原文|Original anglais|Englisches Original|Original en inglés|Originale inglese|英語原文
+Draft|本页含机器翻译，接线和参数请核对英文原文。|Traduction automatique. Vérifiez le câblage et les caractéristiques dans l’original anglais.|Maschinelle Übersetzung. Prüfen Sie Anschlussbelegung und technische Daten im englischen Original.|Traducción automática. Comprueba las conexiones y los datos técnicos en el original en inglés.|Traduzione automatica. Verifica i collegamenti e le specifiche nell’originale inglese.|機械翻訳を含みます。配線と仕様は英語原文でご確認ください。
+Permanent link|永久链接|Lien permanent|Permanentlink|Enlace permanente|Link permanente|パーマリンク
+Resources|相关资源|Ressources|Ressourcen|Recursos|Risorse|関連資料
+Introduction|产品简介|Présentation|Einführung|Introducción|Introduzione|製品概要
+Features|主要特性|Caractéristiques|Merkmale|Características|Caratteristiche|特長
+Specifications|技术规格|Spécifications|Technische Daten|Especificaciones|Specifiche|仕様
+How to Use|使用方法|Utilisation|Verwendung|Modo de uso|Utilizzo|使い方
+Hardware Overview|硬件概览|Présentation du matériel|Hardwareübersicht|Descripción del hardware|Panoramica hardware|ハードウェア概要
+Pin out|引脚定义|Brochage|Pinbelegung|Distribución de pines|Piedinatura|ピン配置
+Pins|引脚|Broches|Pins|Pines|Pin|ピン
+Part List|配件清单|Liste des composants|Teileliste|Lista de componentes|Elenco dei componenti|部品一覧
+Schematic Online Viewer|在线查看原理图|Schéma interactif|Online-Schaltplan|Visor de esquemas en línea|Visualizzatore di schemi online|回路図ビューア
+Reference|参考资料|Références|Referenzen|Referencias|Riferimenti|参考資料
+References|参考资料|Références|Referenzen|Referencias|Riferimenti|参考資料
+Note|注意|Remarque|Hinweis|Nota|Nota|注記
+Getting Started|快速入门|Premiers pas|Erste Schritte|Primeros pasos|Primi passi|はじめに
+Getting Started with Arduino IDE|Arduino IDE 入门|Premiers pas avec Arduino IDE|Erste Schritte mit der Arduino IDE|Primeros pasos con Arduino IDE|Primi passi con Arduino IDE|Arduino IDE 入門
+Getting Started with MicroPython|MicroPython 入门|Premiers pas avec MicroPython|Erste Schritte mit MicroPython|Primeros pasos con MicroPython|Primi passi con MicroPython|MicroPython 入門
+Arduino IDE setup|配置 Arduino IDE|Configuration d’Arduino IDE|Arduino IDE einrichten|Configuración de Arduino IDE|Configurazione di Arduino IDE|Arduino IDE の設定
+Download and install the library|下载并安装库|Télécharger et installer la bibliothèque|Bibliothek herunterladen und installieren|Descargar e instalar la biblioteca|Scaricare e installare la libreria|ライブラリのダウンロードとインストール
+Version Track|版本记录|Historique des versions|Versionsverlauf|Historial de versiones|Cronologia delle versioni|変更履歴
+Application Ideas|应用示例|Exemples d’utilisation|Anwendungsbeispiele|Ejemplos de uso|Esempi di utilizzo|活用例
+CANBed family|CANBed 系列|Gamme CANBed|CANBed-Familie|Familia CANBed|Famiglia CANBed|CANBed シリーズ
+DB9 connector|DB9 连接器|Connecteur DB9|DB9-Stecker|Conector DB9|Connettore DB9|DB9 コネクタ
+How to find the tech support|获取技术支持|Contacter l’assistance technique|Technischen Support kontaktieren|Contactar con el soporte técnico|Contattare l’assistenza tecnica|技術サポートへのお問い合わせ
+Get data from a Vehicle|读取车辆数据|Lire les données du véhicule|Fahrzeugdaten auslesen|Leer datos del vehículo|Leggere i dati del veicolo|車両データの読み取り
+I2C Address|I2C 地址|Adresse I2C|I2C-Adresse|Dirección I2C|Indirizzo I2C|I2C アドレス
+Parameter|参数|Paramètre|Parameter|Parámetro|Parametro|項目
+Value|数值|Valeur|Wert|Valor|Valore|値
+PRICE|价格|Prix|Preis|Precio|Prezzo|価格
+PROTOCOL|协议|Protocole|Protokoll|Protocolo|Protocollo|プロトコル
+PRODUCT NAME|产品名称|Nom du produit|Produktname|Nombre del producto|Nome del prodotto|製品名
+CAN BUS PRODUCTS LIST OF LONGAN LABS|Longan Labs CAN 总线产品一览|Produits CAN de Longan Labs|CAN-Bus-Produkte von Longan Labs|Productos de bus CAN de Longan Labs|Prodotti CAN bus di Longan Labs|Longan Labs CAN バス製品一覧
+Browse all CAN bus modules, shields and kits|查看全部 CAN 总线模块、扩展板和套件|Voir tous les modules, shields et kits CAN|Alle CAN-Module, Shields und Kits anzeigen|Ver todos los módulos, shields y kits CAN|Vedi tutti i moduli, gli shield e i kit CAN|CAN バスの全モジュール、シールド、キットを見る
+Serial CAN Bus Module|串口 CAN 总线模块|Module CAN série|Serielles CAN-Bus-Modul|Módulo CAN serie|Modulo CAN seriale|シリアル CAN バスモジュール
+Serial CAN FD Module|串口 CAN FD 模块|Module CAN FD série|Serielles CAN-FD-Modul|Módulo CAN FD serie|Modulo CAN FD seriale|シリアル CAN FD モジュール
+I2C CAN Bus Module|I2C CAN 总线模块|Module CAN I2C|I2C-CAN-Bus-Modul|Módulo CAN I2C|Modulo CAN I2C|I2C CAN バスモジュール
+OBD-II CAN Bus Dev Kit|OBD-II CAN 总线开发套件|Kit de développement CAN OBD-II|OBD-II-CAN-Bus-Entwicklungskit|Kit de desarrollo CAN OBD-II|Kit di sviluppo CAN OBD-II|OBD-II CAN バス開発キット
+OBD-II CAN Bus GPS Dev Kit|OBD-II CAN 总线 GPS 开发套件|Kit de développement GPS et CAN OBD-II|OBD-II-CAN-Bus-Entwicklungskit mit GPS|Kit de desarrollo CAN OBD-II con GPS|Kit di sviluppo CAN OBD-II con GPS|OBD-II CAN バス GPS 開発キット
+OBD-II RF Dev Kit|OBD-II 射频开发套件|Kit de développement RF OBD-II|OBD-II-RF-Entwicklungskit|Kit de desarrollo RF OBD-II|Kit di sviluppo RF OBD-II|OBD-II RF 開発キット
+CANBed with Case (ATmega32U4)|CANBed 带外壳版 (ATmega32U4)|CANBed avec boîtier (ATmega32U4)|CANBed mit Gehäuse (ATmega32U4)|CANBed con carcasa (ATmega32U4)|CANBed con custodia (ATmega32U4)|ケース付き CANBed (ATmega32U4)
+CAN FD Shield|CAN FD 扩展板|Shield CAN FD|CAN FD Shield|Shield CAN FD|Shield CAN FD|CAN FD シールド
+CAN Bus Shield|CAN 总线扩展板|Shield CAN|CAN Bus Shield|Shield CAN|Shield CAN|CAN バスシールド
+Wio ESP32 CAN Dev Kit|Wio ESP32 CAN 开发套件|Kit de développement Wio ESP32 CAN|Wio ESP32 CAN-Entwicklungskit|Kit de desarrollo Wio ESP32 CAN|Kit di sviluppo Wio ESP32 CAN|Wio ESP32 CAN 開発キット
+Heelight Relay|Heelight 继电器|Relais Heelight|Heelight-Relais|Relé Heelight|Relè Heelight|Heelight リレー
+Keyboard|键盘|Clavier|Tastatur|Teclado|Tastiera|キーボード
+AHT20 Temp&Humi Sensor|AHT20 温湿度传感器|Capteur de température et d’humidité AHT20|AHT20 Temperatur- und Feuchtesensor|Sensor de temperatura y humedad AHT20|Sensore di temperatura e umidità AHT20|AHT20 温湿度センサー
+GPS/BDS Module|GPS/BDS 模块|Module GPS/BDS|GPS/BDS-Modul|Módulo GPS/BDS|Modulo GPS/BDS|GPS/BDS モジュール
+AAA Battery Shield|AAA 电池扩展板|Shield pour piles AAA|Shield für AAA-Batterien|Shield para pilas AAA|Shield per batterie AAA|単4電池シールド
+Squama Ethernet with CAN FD|带 CAN FD 的 Squama Ethernet|Squama Ethernet avec CAN FD|Squama Ethernet mit CAN FD|Squama Ethernet con CAN FD|Squama Ethernet con CAN FD|CAN FD 搭載 Squama Ethernet
+Serial RF Module|串口射频模块|Module RF série|Serielles Funkmodul|Módulo RF serie|Modulo RF seriale|シリアル RF モジュール
+AAA Battery Card|AAA 电池卡|Carte pour piles AAA|AAA-Batteriekarte|Tarjeta para pilas AAA|Scheda per batterie AAA|単4電池カード
+Game Board|游戏主板|Carte de jeu|Spielplatine|Placa de juego|Scheda di gioco|ゲームボード
+Car Board|小车主板|Carte pour véhicule|Fahrzeugplatine|Placa para vehículo|Scheda per veicoli|車載ボード
+Temperature Card|温度传感器卡|Carte de température|Temperatursensorkarte|Tarjeta de temperatura|Scheda di temperatura|温度センサーカード
+Buzzer Card|蜂鸣器卡|Carte buzzer|Summerkarte|Tarjeta de zumbador|Scheda con cicalino|ブザーカード
+Light Sensor Card|光线传感器卡|Carte de détection de lumière|Lichtsensorkarte|Tarjeta de sensor de luz|Scheda con sensore di luce|光センサーカード
+Extension Board|扩展板|Carte d’extension|Erweiterungsplatine|Placa de expansión|Scheda di espansione|拡張ボード
+Sensor Display Board|传感器显示板|Carte d’affichage des capteurs|Sensor-Anzeigeplatine|Placa de visualización de sensores|Scheda di visualizzazione dei sensori|センサー表示ボード
+BME280 Card|BME280 传感器卡|Carte BME280|BME280-Karte|Tarjeta BME280|Scheda BME280|BME280 カード
+OLED Display Card|OLED 显示卡|Carte d’affichage OLED|OLED-Anzeigekarte|Tarjeta de pantalla OLED|Scheda con display OLED|OLED 表示カード
+Rotary Angle Card|旋转角度传感器卡|Carte de mesure d’angle|Drehwinkelkarte|Tarjeta de ángulo de giro|Scheda per angolo di rotazione|回転角センサーカード
+Programmer Card|编程器卡|Carte de programmation|Programmierkarte|Tarjeta de programación|Scheda di programmazione|書き込み用カード
+Button Input Card|按键输入卡|Carte d’entrée à bouton|Tasterkarte|Tarjeta de entrada con botón|Scheda di ingresso a pulsante|ボタン入力カード
+IR Receiver Card|红外接收卡|Carte de réception IR|IR-Empfängerkarte|Tarjeta receptora IR|Scheda ricevitore IR|赤外線受信カード
+Sound Sensor Card|声音传感器卡|Carte de détection sonore|Schallsensorkarte|Tarjeta de sensor de sonido|Scheda con sensore acustico|音センサーカード
+PIR Sensor Card|PIR 传感器卡|Carte de détection PIR|PIR-Sensorkarte|Tarjeta de sensor PIR|Scheda con sensore PIR|PIR センサーカード
+RTC Card|RTC 实时时钟卡|Carte RTC|RTC-Karte|Tarjeta RTC|Scheda RTC|RTC カード
+9-Dof Sensor Card|9 自由度传感器卡|Carte capteur à 9 axes|9-Achsen-Sensorkarte|Tarjeta de sensor de 9 ejes|Scheda con sensore a 9 assi|9 軸センサーカード
+Motor Driver Card|电机驱动卡|Carte de commande moteur|Motortreiberkarte|Tarjeta de control de motor|Scheda di controllo motore|モータードライバーカード
+Relay Card|继电器卡|Carte relais|Relaiskarte|Tarjeta de relé|Scheda relè|リレーカード
+Line Finder Card|循迹传感器卡|Carte de suivi de ligne|Linienfolgerkarte|Tarjeta de seguimiento de línea|Scheda seguilinea|ライントレースカード
+CANBed 2040 is a CAN Bus development board based on RP2040, which has|CANBed 2040 是一款基于 RP2040 的 CAN 总线开发板，配备|La carte de développement CANBed 2040 pour bus CAN repose sur le RP2040 et dispose de|Das CAN-Bus-Entwicklungsboard CANBed 2040 basiert auf dem RP2040 und bietet|CANBed 2040 es una placa de desarrollo de bus CAN basada en RP2040 con|CANBed 2040 è una scheda di sviluppo CAN basata su RP2040 con|CANBed 2040 は RP2040 を搭載した CAN バス開発ボードです。メモリは
+CANBed FD is a CAN FD dev board with Atmega32U4 microcontroller inside, which has|CANBed FD 是一款基于 Atmega32U4 的 CAN FD 开发板，配备|La carte de développement CANBed FD pour CAN FD intègre un Atmega32U4 avec|Das CAN-FD-Entwicklungsboard CANBed FD enthält einen Atmega32U4 mit|CANBed FD es una placa de desarrollo CAN FD con un Atmega32U4 y|CANBed FD è una scheda di sviluppo CAN FD con un Atmega32U4 e|CANBed FD は Atmega32U4 を搭載した CAN FD 開発ボードです。メモリは
+of Flash and|闪存和|de mémoire flash et de|Flash-Speicher und|de memoria flash y|di memoria flash e|のフラッシュと
+of RAM. The operating frequency is up to|内存。最高工作频率为|de RAM. Sa fréquence de fonctionnement atteint|RAM. Die Taktfrequenz beträgt bis zu|de RAM. Su frecuencia máxima es de|di RAM. La frequenza di lavoro raggiunge|の RAM で、動作周波数は最大
+of RAM. The operating frequency is|内存。工作频率为|de RAM. Sa fréquence de fonctionnement est de|RAM. Die Taktfrequenz beträgt|de RAM. Su frecuencia de funcionamiento es de|di RAM. La frequenza di lavoro è di|の RAM で、動作周波数は
+, which is suitable for most embedded applications.|，适用于大多数嵌入式应用。|, ce qui convient à la plupart des applications embarquées.|und eignet sich für die meisten eingebetteten Anwendungen.|, adecuada para la mayoría de las aplicaciones embebidas.|, adatta alla maggior parte delle applicazioni embedded.|で、多くの組み込み用途に適しています。
+, which can meet most embedded applications. There's|，适用于大多数嵌入式应用。板上预装了|, ce qui convient à la plupart des applications embarquées. La carte intègre un|und genügt für die meisten eingebetteten Anwendungen. Die Platine enthält einen|, adecuada para la mayoría de aplicaciones embebidas. La placa incluye un|, adatta alla maggior parte delle applicazioni embedded. È presente un|で、多くの組み込み用途に適しています。
+Arduino Leonardo bootloader|Arduino Leonardo 引导程序|chargeur de démarrage Arduino Leonardo|Arduino Leonardo Bootloader|gestor de arranque Arduino Leonardo|bootloader Arduino Leonardo|Arduino Leonardo ブートローダー
+inside the|，位于|dans le|im|en el|nel|を内蔵した
+CANBed FD uses|CANBed FD 使用|CANBed FD utilise|CANBed FD verwendet|CANBed FD utiliza|CANBed FD utilizza|CANBed FD は
+CANBed 2040 uses|CANBed 2040 使用|CANBed 2040 utilise|CANBed 2040 verwendet|CANBed 2040 utiliza|CANBed 2040 utilizza|CANBed 2040 は
+as CAN controller and|作为 CAN 控制器，使用|comme contrôleur CAN et|als CAN-Controller und|como controlador CAN y|come controller CAN e|を CAN コントローラに、
+For an OBD-II connection, see the|连接 OBD-II 时，请参阅|Pour le raccordement OBD-II, consultez le|Für den OBD-II-Anschluss siehe|Para la conexión OBD-II, consulta el|Per il collegamento OBD-II, consulta il|OBD-II 接続にはこちらをご覧ください。
+DB9 to OBD-II cable|DB9 转 OBD-II 线缆|câble DB9 vers OBD-II|DB9-auf-OBD-II-Kabel|cable DB9 a OBD-II|cavo da DB9 a OBD-II|DB9–OBD-II 変換ケーブル
+For transportation considerations, the plug-in components of the kit are not soldered by default. After you receive the kit, you need to do some soldering work. If necessary, you can also contact|为方便运输，套件中的插件元件默认未焊接，收到后需要自行焊接。如需代焊，请在购买后联系|Pour le transport, les composants traversants du kit sont livrés non soudés. Vous devrez les souder à réception. Pour demander le soudage avant expédition, contactez|Für den Transport werden die bedrahteten Bauteile des Bausatzes unbestückt geliefert. Sie müssen sie nach Erhalt einlöten. Wenn wir das Löten übernehmen sollen, kontaktieren Sie|Para facilitar el transporte, los componentes de inserción del kit se entregan sin soldar. Tendrás que soldarlos al recibirlos. Para solicitar el montaje antes del envío, escribe a|Per il trasporto, i componenti a foro passante del kit sono forniti non saldati. Dovrai saldarli al ricevimento. Per richiedere la saldatura prima della spedizione, contatta|輸送の都合上、キットの挿入部品は通常はんだ付けされていません。到着後にはんだ付けしてください。実装済みでの発送をご希望の場合は、
+after purchasing the board, then we can send it to you after the board is soldered well.|，我们可在焊接完成后发货。|après votre achat.|nach dem Kauf.|después de la compra.|dopo l’acquisto.|までご購入後にご連絡ください。

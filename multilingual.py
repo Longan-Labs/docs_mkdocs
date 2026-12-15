@@ -1,0 +1,193 @@
+"""Build the seven editions together. Run from the MkDocs repository root."""
+import argparse
+import gzip
+import json
+import posixpath
+import re
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from bs4 import BeautifulSoup, NavigableString
+from mkdocs.commands.build import build
+from mkdocs.config import load_config
+from mkdocs.plugins import BasePlugin
+from mkdocs.structure.files import InclusionLevel
+from phrases import blocks, arrange
+
+LANGS = dict(en="English", zh="简体中文", fr="Français", de="Deutsch",
+             es="Español", it="Italiano", ja="日本語")
+ROOT = Path(__file__).resolve().parent
+I18N = ROOT / "i18n"
+EXTRA_GUIDES = {"1030011.md"}
+SKIP = ("script", "style", "pre", "code", "kbd", "samp", "svg", "math", "button")
+
+
+def messages(lang):
+    result = {}
+    for line in (I18N / "common.txt").read_text("utf8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        row = line.split("|")
+        if len(row) != len(LANGS) or row[0] in result:
+            raise ValueError(line)
+        result[row[0]] = row[list(LANGS).index(lang)]
+    return result
+
+
+def prefix(lang):
+    return "" if lang == "en" else lang + "/"
+
+
+class Edition(BasePlugin):
+    def __init__(self, lang, base):
+        self.lang = lang
+        self.base = base
+        self.ui = messages(lang)
+        self.text = {}
+        self.phrases = {}
+        if lang != "en":
+            self.text = json.loads((I18N / f"{lang}.json").read_text("utf8"))
+            self.phrases = self.text.pop("@paragraphs", {})
+            # Common terms take precedence over the automatic first draft.
+            self.common = {key.casefold(): val for key, val in self.ui.items()}
+        self.guides = set(EXTRA_GUIDES)
+
+    def tr(self, key):
+        return self.common.get(key.casefold(), self.text.get(key, key))
+
+    def on_config(self, config):
+        config.extra["alternate"] = True  # our per-page alternate.html supplies the links
+        config.extra["ui"] = self.ui
+        config.extra["edition"] = self.lang
+        for section in config.nav:
+            for entries in section.values():
+                if isinstance(entries, str):
+                    self.guides.add(entries)
+                else:
+                    self.guides.update(next(iter(item.values())) for item in entries)
+        if self.lang != "en":
+            config.site_description = self.ui["Find pinouts, setup instructions and example code for your hardware."]
+
+    def on_files(self, files, **kwargs):
+        if self.lang != "en":
+            for file in files.documentation_pages():
+                if file.src_uri not in self.guides:
+                    file.inclusion = InclusionLevel.EXCLUDED
+
+    def on_nav(self, nav, **kwargs):
+        for item in nav:
+            if item.is_section:
+                item.slug = item.title.lower().replace(" ", "-")
+                item.cards = item.title == "Cards"
+                item.title = self.ui.get(item.title, item.title)
+        for page in nav.pages:
+            page.model = page.title
+            page.title = self.ui.get(page.title, page.title)
+
+    def on_page_content(self, html, *, page, **kwargs):
+        if self.lang == "en" or page.file.src_uri == "license.md":
+            return html
+        doc = BeautifulSoup(html, "html.parser")
+        if page.is_homepage:
+            page.meta["title"] = self.ui["Longan Labs documentation"]
+            page.meta["description"] = self.ui["Find pinouts, setup instructions and example code for your hardware."]
+            for paragraph, key in zip((p for p in doc.find_all("p") if p.get_text(strip=True)), ["For help", "Report a correction", "Built with", "Copyright", "Third-party content"], strict=True):
+                # Insert the original links without parsing translated text as markup.
+                links = paragraph.find_all("a")
+                for link in links:
+                    link.string = self.ui.get(link.text, link.text)
+                paragraph.clear()
+                for part in re.split(r"(\{\d\})", self.ui[key]):
+                    paragraph.append(links[int(part[1])] if re.fullmatch(r"\{\d\}", part) else part)
+        else:
+            page.meta["title"] = page.title + " · " + self.ui["Product guides"]
+            page.meta["description"] = page.title + " — " + self.ui["Find pinouts, setup instructions and example code for your hardware."]
+            for link in doc.select('a[href^="https://longan-labs.cc/products/"]'):
+                link["href"] = link["href"].replace(".cc/products/", f".cc/{self.lang}/products/")
+            for nav in doc.select("nav.ll-shortcuts"):
+                nav["aria-label"] = page.title + " · " + self.ui["Resources"]
+            notice = doc.select_one(".ll-discontinued")
+            if notice:
+                message = notice.find_all("p")[-1]
+                email = message.find("a")
+                message.clear()
+                before, after = self.ui["Batch quote"].split("{0}")
+                message.append(before)
+                message.append(email)
+                message.append(after)
+        # Capture English labels before translating links. Translate the sentence
+        # surrounding each inline element as a whole, then reinsert the elements.
+        grouped = [] if page.is_homepage else [
+            (block, self.phrases[key], slots) for block, key, slots in blocks(doc)
+            if key in self.phrases
+        ]
+        for node in list(doc.find_all(string=True)):
+            if type(node) is not NavigableString or node.find_parent(SKIP):
+                continue
+            if page.is_homepage and not node.find_parent(["h2", "h3"]):
+                continue
+            key = node.strip()
+            if key and (value := self.tr(key)) != key:
+                node.replace_with(node.replace(key, value))
+        for block, translation, slots in grouped:
+            arrange(block, translation, slots)
+        for link in doc.select("a.headerlink"):
+            link["title"] = self.ui["Permanent link"]
+        headings = {h["id"]: h.get_text().rstrip("¶").strip() for h in doc.select("h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]")}
+
+        def localize_toc(items):
+            for item in items:
+                item.title = headings.get(item.id, item.title)
+                localize_toc(item.children)
+        localize_toc(page.toc)
+        return str(doc)
+
+    def on_page_context(self, context, *, page, **kwargs):
+        if page.file.src_uri not in self.guides:
+            return
+        current = prefix(self.lang) + page.url
+        directory = posixpath.dirname(current)
+        links = {}
+        for code, name in LANGS.items():
+            path = prefix(code) + page.url
+            href = posixpath.relpath(path or ".", directory or ".")
+            if not path or path.endswith("/"):
+                href += "/"
+            links[code] = dict(name=name, href=href, canonical=self.base + path,
+                               tag="zh-Hans" if code == "zh" else code)
+        context["editions"] = links
+
+
+def combine_maps(output):
+    file = output / "sitemap.xml"
+    tree = ET.parse(file)
+    for code in list(LANGS)[1:]:
+        tree.getroot().extend(ET.parse(output / code / "sitemap.xml").getroot())
+    ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
+    tree.write(file, encoding="utf-8", xml_declaration=True)
+    file.with_suffix(".xml.gz").write_bytes(gzip.compress(file.read_bytes(), mtime=0))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args()
+    output = ROOT / "build" / ("preview" if args.offline else "international")
+    config_path = str(ROOT / ("offline.yml" if args.offline else "mkdocs.yml"))
+    for lang in LANGS:
+        config = load_config(config_path, strict=True, site_dir=str(output / prefix(lang)))
+        base = config.site_url
+        config.site_url += prefix(lang)
+        config.theme["language"] = lang
+        config.plugins["edition"] = Edition(lang, base)
+        config.plugins.on_startup(command="build", dirty=False)
+        try:
+            build(config)
+        finally:
+            config.plugins.on_shutdown()
+        print(lang, config.site_dir, flush=True)
+    combine_maps(output)
+
+
+if __name__ == "__main__":
+    main()

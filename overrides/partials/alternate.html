@@ -1,0 +1,14 @@
+{% if editions %}
+  <details class="ll-languages">
+    <summary aria-label="{{ lang.t('select.language') }}">
+      <span class="md-icon">{% include ".icons/material/translate.svg" %}</span>
+      {{ config.extra.edition | upper }}
+    </summary>
+    <div>
+      {% for code, edition in editions.items() %}
+        <a href="{{ edition.href }}" data-lang-link="{{ code }}" lang="{{ edition.tag }}"
+           {% if code == config.extra.edition %}aria-current="page"{% endif %}>{{ edition.name }}</a>
+      {% endfor %}
+    </div>
+  </details>
+{% endif %}

@@ -1,19 +1,23 @@
 {% extends "main.html" %}
 
 {% block content %}
+  {% set ui = config.extra.ui | default({}) %}
   <div class="ll-home">
     <section class="ll-intro" aria-labelledby="documentation-for-longan-labs">
-      <h1 id="documentation-for-longan-labs">Longan Labs documentation</h1>
-      <p>Find pinouts, setup instructions and example code for your hardware.</p>
+      <h1 id="documentation-for-longan-labs">{{ ui.get('Longan Labs documentation', 'Longan Labs documentation') }}</h1>
+      <p>{{ ui.get('Find pinouts, setup instructions and example code for your hardware.', 'Find pinouts, setup instructions and example code for your hardware.') }}</p>
       <div id="ll-filter" hidden>
-        <label for="ll-query">Find by model or SKU</label>
-        <input id="ll-query" type="search" placeholder="CANBed or 1030018" autocomplete="off" aria-controls="ll-list">
-        <span role="status" id="ll-count"></span>
+        <label for="ll-query">{{ ui.get('Find by model or SKU', 'Find by model or SKU') }}</label>
+        <input id="ll-query" type="search" placeholder="{{ ui.get('CANBed or 1030018', 'CANBed or 1030018') }}" autocomplete="off" aria-controls="ll-list">
+        <span role="status" id="ll-count"
+              data-one="{{ ui.get('product', 'product') }}"
+              data-many="{{ ui.get('products', 'products') }}"
+              data-empty="{{ ui.get('No products found. Try a shorter name or use the site search above.', 'No products found. Try a shorter name or use the site search above.') }}"></span>
       </div>
     </section>
 
     <section id="ll-featured" aria-labelledby="canbed">
-      <h2 id="canbed">CANBed quick start</h2>
+      <h2 id="canbed">{{ ui.get('CANBed quick start', 'CANBed quick start') }}</h2>
       <div class="ll-boards">
         {% for sku, name, photo, setup in [
           ('1030018', 'RP2040', 'main.png', 'getting-started-with-arduino-ide'),
@@ -24,8 +28,8 @@
             <div class="ll-board">
               <a href="{{ guide.url | url }}"><img src="{{ ('images/' ~ sku ~ '/' ~ photo) | url }}" alt="">CANBed {{ name }}</a>
               <div>
-                <a href="{{ guide.url | url }}#{{ setup }}">Arduino setup</a>
-                <a href="{{ guide.url | url }}#pin-out">Pinout</a>
+                <a href="{{ guide.url | url }}#{{ setup }}">{{ ui.get('Arduino setup', 'Arduino setup') }}</a>
+                <a href="{{ guide.url | url }}#pin-out">{{ ui.get('Pinout', 'Pinout') }}</a>
               </div>
             </div>
           {% endfor %}
@@ -36,15 +40,15 @@
     <div id="ll-list">
       {% for group in nav if group.is_section %}
         <section>
-          <h2 id="{{ group.title | lower | replace(' ', '-') }}">{{ group.title | e }}
-            {% if group.title == 'Cards' %}<span class="ll-status">Discontinued</span>{% endif %}
+          <h2 id="{{ group.slug | default(group.title | lower | replace(' ', '-')) }}">{{ group.title | e }}
+            {% if group.cards | default(group.title == 'Cards') %}<span class="ll-status">{{ ui.get('Discontinued', 'Discontinued') }}</span>{% endif %}
           </h2>
           <ul>
             {% for guide in group.children %}
               {% set code = guide.file.name %}
-              <li><a href="{{ guide.url | url }}"><span>{{ guide.title | e }}
-                {% if group.title != 'Cards' and 'll-discontinued' in guide.content %}
-                  <span class="ll-status">Discontinued</span>
+              <li data-model="{{ guide.model | default(guide.title) | e }}"><a href="{{ guide.url | url }}"><span>{{ guide.title | e }}
+                {% if not (group.cards | default(group.title == 'Cards')) and 'll-discontinued' in guide.content %}
+                  <span class="ll-status">{{ ui.get('Discontinued', 'Discontinued') }}</span>
                 {% endif %}
               </span>
                 {% if code.isdigit() %}<small>{{ code }}</small>{% endif %}

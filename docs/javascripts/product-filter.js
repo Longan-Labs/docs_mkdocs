@@ -2,9 +2,9 @@
   const query = document.querySelector('#ll-query');
   const count = document.querySelector('#ll-count');
   const groups = document.querySelectorAll('#ll-list section');
-  const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const normalize = text => text.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
   const entries = Array.from(document.querySelectorAll('#ll-list li'), item => ({
-    item, key: normalize(item.textContent)
+    item, key: normalize(item.textContent + ' ' + item.dataset.model)
   }));
 
   function filter() {
@@ -17,8 +17,8 @@
     for (const group of groups) group.hidden = !group.querySelector('li:not([hidden])');
     document.querySelector('#ll-featured').hidden = Boolean(term);
     count.textContent = !term ? '' : matches
-      ? matches + (matches === 1 ? ' product' : ' products')
-      : 'No products found. Try a shorter name or use the site search above.';
+      ? matches + ' ' + (matches === 1 ? count.dataset.one : count.dataset.many)
+      : count.dataset.empty;
   }
 
   query.addEventListener('input', filter);

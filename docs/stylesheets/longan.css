@@ -1,3 +1,40 @@
+.ll-languages { position: relative; color: #10383e; font-size: .72rem; }
+.ll-languages summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  min-height: 2.2rem;
+  padding: 0 .45rem;
+  font-weight: 600;
+}
+.ll-languages summary::-webkit-details-marker { display: none; }
+.ll-languages summary::after { content: "▾"; }
+.ll-languages div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 9rem;
+  background: white;
+  border-radius: .25rem;
+  box-shadow: 0 .2rem .8rem #1234;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+.ll-languages a { display: block; padding: .62rem .8rem; line-height: 1.4; }
+.ll-languages a:hover, .ll-languages a:focus-visible { background: #f2f6f7; }
+.ll-languages a[aria-current] { background: #10383e; color: white; }
+.ll-languages a[aria-current]::after { content: "✓"; float: right; color: #ffcf42; }
+.ll-translation {
+  padding: .45rem .7rem;
+  border-left: .16rem solid #00646a;
+  background: #eef6f6;
+  color: #10383e;
+  font-size: .7rem;
+  margin-bottom: 1rem;
+}
+.md-typeset .ll-translation a { color: #00585d; text-decoration: underline; }
+.ll-home, .md-typeset .ll-shortcuts { overflow-wrap: anywhere; }
 .ll-home {
   max-width: 55rem;
   margin-inline: auto;

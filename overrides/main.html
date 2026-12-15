@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if editions %}
+    {% for code, edition in editions.items() %}
+      <link rel="alternate" hreflang="{{ edition.tag }}" href="{{ edition.canonical }}">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ editions.en.canonical }}">
+    <script src="{{ 'javascripts/language.js' | url }}" data-lang="{{ config.extra.edition }}"
+            data-pages='{{ editions | tojson }}'></script>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if editions and config.extra.edition != 'en' and page.file.src_uri != 'license.md' %}
+    <aside class="ll-translation">
+      {{ config.extra.ui.Draft }}
+      <a href="{{ editions.en.href }}" data-lang-link="en">{{ config.extra.ui.Original }}</a>
+      {% if page.file.name in ['1030008', '1030009', '1030018', '1030019'] %}
+        <p>{{ config.extra.ui['Analog discrepancy'] }}
+          {% if page.file.name == '1030019' %}{{ config.extra.ui['Digital discrepancy'] }}{% endif %}
+        </p>
+      {% elif page.file.name == '114992978' %}
+        <p>{{ config.extra.ui['UART discrepancy'] }}</p>
+      {% elif page.file.name == 'lora_e5' %}
+        <p>{{ config.extra.ui['Sensitivity discrepancy'] }}</p>
+      {% endif %}
+    </aside>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
