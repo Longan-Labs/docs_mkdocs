@@ -99,6 +99,31 @@
   gap: .3rem;
 }
 #ll-list small { color: #54656b; font-variant-numeric: tabular-nums; }
+.ll-home .ll-status {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: .18rem .5rem;
+  border-radius: .2rem;
+  background: #92330c;
+  color: white;
+  font-size: .75rem;
+  vertical-align: middle;
+}
+.md-typeset .admonition.ll-discontinued {
+  background: #fff5e8;
+  color: #52220a;
+  border: 1px solid #c65213;
+  border-left-width: .25rem;
+  font-size: .8rem;
+}
+.md-typeset .ll-discontinued > .admonition-title {
+  background: #92330c;
+  color: white;
+  font-size: .9rem;
+}
+.md-typeset .ll-discontinued > .admonition-title::before {
+  background-color: white;
+}
 @media (max-width: 52rem) {
   #ll-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

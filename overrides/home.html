@@ -36,7 +36,9 @@
     <div id="ll-list">
       {% for group in nav if group.is_section %}
         <section>
-          <h2 id="{{ group.title | lower | replace(' ', '-') }}">{{ group.title | e }}</h2>
+          <h2 id="{{ group.title | lower | replace(' ', '-') }}">{{ group.title | e }}
+            {% if group.title == 'Cards' %}<span class="ll-status">Discontinued</span>{% endif %}
+          </h2>
           <ul>
             {% for guide in group.children %}
               {% set code = guide.file.name %}
