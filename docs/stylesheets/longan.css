@@ -194,3 +194,57 @@
   color: var(--md-default-fg-color--light);
 }
 .md-typeset .ll-crumbs a {color: var(--md-typeset-a-color);}
+
+/* Keep model, SKU and price together on narrow guide pages. */
+.md-typeset .ll-can {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .71rem;
+  line-height: 1.4;
+  color: #18373a;
+  font-variant-numeric: tabular-nums;
+}
+.ll-can :is(th, td) {
+  padding: .48rem .38rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #dce6e6;
+}
+.ll-can thead { background: #10383e; color: white; border-top: 3px solid #ffcf42; }
+.ll-can tr > :first-child { width: 31%; overflow-wrap: anywhere; }
+.ll-can tr > :last-child { text-align: right; font-weight: 700; }
+.ll-can tbody tr:nth-child(even) { background: #f5f9f9; }
+.ll-can tbody tr:is(:hover, :focus-within) { background: #fff8dc; }
+.md-typeset .ll-can a { color: #00646a; text-decoration: underline; text-underline-offset: .13em; }
+.ll-can small { display: block; color: #526967; font-weight: 400; font-size: .63rem; }
+.ll-can-note { color: #526967; margin-top: .6rem; font-size: .68rem; }
+#canbed-family { display: block; scroll-margin-top: 5rem; }
+@media (max-width: 44rem) {
+  .ll-can :is(thead, tbody) { display: block; }
+  .ll-can tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .15rem;
+    padding: .42rem .5rem;
+    border-bottom: 1px solid #dce6e6;
+  }
+  .ll-can :is(th, td) { padding: 0; border: 0; }
+  .ll-can tr > :first-child { width: auto; }
+  .ll-can tr > :last-child { grid-area: 1 / 2; max-width: 7em; }
+  .ll-can thead th:nth-child(n+2):nth-child(-n+4) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .ll-can small { display: inline-block; }
+  .ll-can td:nth-child(2) { grid-column: 1 / -1; font-weight: 600; }
+  .ll-can td:nth-child(4) { text-align: right; }
+  .ll-can td:nth-child(3)::before, .ll-can td:nth-child(4)::before {
+    font-size: .6rem;
+    color: #536c6b;
+  }
+  .ll-can td:nth-child(3)::before { content: "MCU  "; }
+  .ll-can td:nth-child(4)::before { content: "CAN  "; }
+}
