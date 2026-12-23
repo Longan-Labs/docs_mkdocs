@@ -17,6 +17,14 @@ def check():
 
     locations = re.findall(r"<loc>(.*?)</loc>", (site / "sitemap.xml").read_text())
     assert len(locations) == len(set(locations))
+    catalog = read(ROOT / 'can-products.md')
+    offers = {row.small.text: row.select_one('td:last-child').text
+              for row in catalog.select('.ll-can tbody tr')}
+    assert len(offers) == len(catalog.select('.ll-can tbody tr')) > 0
+    assert all(re.fullmatch(r'\$[0-9]+\.[0-9]{2}', price) for price in offers.values())
+    can_guides = {p.stem for p in (ROOT / 'docs').glob('*.md')
+                  if '--8<-- "can-products.md"' in p.read_text('utf8')}
+    assert can_guides and set(offers) <= can_guides
     count = 0
     for code in LANGS:
         folder = site / prefix(code)
@@ -44,6 +52,15 @@ def check():
                 assert dest in locations and dest == doc.select_one(f'link[hreflang="{link["lang"]}"]')["href"]
                 assert dest.endswith('/' + prefix(link['data-lang-link']) + str(page.parent).replace('.', '') + ('/' if page.parent != Path('.') else ''))
             notice = doc.select_one('.ll-discontinued')
+            if page.parent.name in can_guides:
+                assert len(doc.select('#can-bus-products-list-of-longan-labs')) == 1, here
+                rows = doc.select('.ll-can tbody tr')
+                assert len(rows) == len(offers) and {r.small.text for r in rows} == set(offers), here
+                for row in rows:
+                    sku = row.small.text
+                    assert row.a['href'] == f'https://longan-labs.cc/{prefix(code)}products/{sku}', here
+                    assert row.select_one('td:last-child').text == offers[sku], here
+                assert not (notice and page.parent.name in offers), here
             if page.parent.name == "1030022":
                 shop = f"https://longan-labs.cc/{prefix(code)}products/1030022"
                 assert not notice and doc.select_one(f'nav.ll-shortcuts a[href="{shop}"]'), code

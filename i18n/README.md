@@ -22,3 +22,9 @@ python multilingual.py --offline
 Each line in seo.txt provides the source filename without .md, a short topic and seven descriptions in the order used by common.txt. Topics can be common.txt keys, localized labels in guide_seo.py or model numbers. Explicit English front matter titles and descriptions take precedence. Keep the model name, product ID and lifecycle notice out of the translated sentence. The web build supplies these from the guide and navigation.
 
 Run python check_seo.py after the multilingual web build. It verifies page coverage, titles, descriptions, localized canonical links, sitemaps, social metadata and JSON-LD. Keep the 11 legacy theme examples accessible but outside web and site search. Only publish build/international with the existing production assets.
+
+## CAN product comparison
+
+Edit the shared table in `can-products.md` at the repository root. The English source guides include it with `--8<-- "can-products.md"`. Run the build from this directory. Check each SKU, online store URL, publication status and USD unit price in Shopify, then refresh the price check date in the snippet and all seven columns of `common.txt`. Keep discontinued guides available and omit their purchase links from this table. The table body is excluded from search so each SKU still leads readers to its own guide.
+
+Run `python check_languages.py` after building to check each localized table against the snippet. This test does not fetch Shopify prices. Verify each linked storefront page separately.

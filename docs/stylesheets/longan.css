@@ -245,6 +245,6 @@
     font-size: .6rem;
     color: #536c6b;
   }
-  .ll-can td:nth-child(3)::before { content: "MCU  "; }
+  .ll-can td:nth-child(3):not(.ll-host)::before { content: "MCU  "; }
   .ll-can td:nth-child(4)::before { content: "CAN  "; }
 }

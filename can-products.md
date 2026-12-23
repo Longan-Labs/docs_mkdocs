@@ -31,7 +31,7 @@
 </tr>
 <tr>
   <th scope="row"><a href="https://longan-labs.cc/products/1030012">CAN FD Shield</a> <small>1030012</small></th>
-  <td>CAN 2.0 + CAN FD</td><td>Host MCU</td><td>MCP2517FD</td><td>$19.90</td>
+  <td>CAN 2.0 + CAN FD</td><td class="ll-host">Host MCU</td><td>MCP2517FD</td><td>$19.90</td>
 </tr>
 <tr>
   <th scope="row"><a href="https://longan-labs.cc/products/1030003">OBD-II CAN Bus GPS Dev Kit</a> <small>1030003</small></th>
