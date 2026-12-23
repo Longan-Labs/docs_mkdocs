@@ -82,7 +82,7 @@ def check():
             assert 'content="noindex,follow"' in path.read_text("utf8"), path
             stats["excluded"] += 1
     assert len(titles) == len(descriptions) == len(urls) == 378, (titles.most_common(1), descriptions.most_common(1))
-    assert stats["TechArticle"] == 364 and stats["notices"] == 280
+    assert stats["TechArticle"] == 364 and stats["notices"] == 39 * len(LANGS)
     print(len(urls), "unique titles and descriptions", dict(stats))
 
 

@@ -23,7 +23,9 @@ def check():
         ui = messages(code)
         home = read(folder / 'index.html')
         assert len(home.select('#ll-list li')) == 51
-        assert len(home.select('#ll-list .ll-status')) == 18
+        assert len(home.select('#ll-list .ll-status')) == 17
+        elite = home.select_one('#ll-list a[href="1030022/"]')
+        assert "CANBed Elite" in elite.text and not elite.select_one(".ll-status"), code
         assert home.select_one("h1").text == ui["Longan Labs documentation"]
         index = json.loads((folder / 'search/search_index.json').read_text('utf8'))
         assert any(ui['Introduction'] in entry['title'] for entry in index['docs'])
@@ -42,6 +44,11 @@ def check():
                 assert dest in locations and dest == doc.select_one(f'link[hreflang="{link["lang"]}"]')["href"]
                 assert dest.endswith('/' + prefix(link['data-lang-link']) + str(page.parent).replace('.', '') + ('/' if page.parent != Path('.') else ''))
             notice = doc.select_one('.ll-discontinued')
+            if page.parent.name == "1030022":
+                shop = f"https://longan-labs.cc/{prefix(code)}products/1030022"
+                assert not notice and doc.select_one(f'nav.ll-shortcuts a[href="{shop}"]'), code
+                assert any(entry["location"] == "1030022/" and "CANBed Elite" in entry["title"]
+                           for entry in index["docs"]), code
             if notice:
                 discontinued += 1
                 assert notice.select_one('.admonition-title').text == ui['Discontinued']
@@ -61,7 +68,7 @@ def check():
                 for i, (old,new) in enumerate(zip(fingerprint(article(site / page)), fingerprint(article(folder / page)))):
                     assert old == new, (code, page, i, list((Counter(old)-Counter(new)).keys())[:1])
             count += 1
-        assert discontinued == 40, (code, discontinued)
+        assert discontinued == 39, (code, discontinued)
         print(code, 'OK', flush=True)
     print(count, 'pages checked,', len(locations), 'URLs in sitemap')
 
@@ -88,13 +95,13 @@ def browser():
             width=1440 if code=='en' else 320
             p=b.new_page(viewport=dict(width=width,height=850),locale='zh-CN' if code=='zh' else code)
             p.set_default_timeout(5000)
-            p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) else r.abort())
+            p.route('https://**/*', lambda r: r.abort())
             p.on('pageerror',lambda err: print('JS error:',err))
             p.goto(url,wait_until='commit')
             p.wait_for_url(url+prefix(code))
             p.wait_for_selector('#ll-query')
             assert p.locator('#ll-list li:visible').count()==51
-            for term,n in [('CANBed',7),('1030018',1),('xyzxyz',0),('',51)]:
+            for term,n in [('CANBed',7),('Elite',1),('1030022',1),('1030018',1),('xyzxyz',0),('',51)]:
                 p.fill('#ll-query',term)
                 assert p.locator('#ll-list li:visible').count()==n, (code,term)
             assert p.evaluate('document.documentElement.scrollWidth')<=width,code
@@ -103,8 +110,10 @@ def browser():
                 assert p.locator('#ll-list li:visible').count() >= 5
                 p.fill('#ll-query','')
             p.locator('label[for="__search"]:visible').first.click() if width < 960 else p.locator('[data-md-component="search-query"]').click()
-            p.fill('[data-md-component="search-query"]', '引脚定义' if code=='zh' else 'CANBed')
-            p.wait_for_selector('.md-search-result__link')
+            search = p.locator('[data-md-component="search-query"]')
+            p.wait_for_load_state("domcontentloaded")
+            search.fill("Elite")
+            p.wait_for_selector('.md-search-result__link[href*="1030022"]', timeout=25000)
             p.keyboard.press("Escape")
             p.locator('.ll-board div a').nth(1).click()
             path='1030018/#pin-out'

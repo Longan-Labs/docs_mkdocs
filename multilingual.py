@@ -202,6 +202,9 @@ def main():
         base = config.site_url
         config.site_url += prefix(lang)
         config.theme["language"] = lang
+        # Match literal hardware names (e.g. Elite) in scripts that also use Latin terms.
+        if lang in ("zh", "ja"):
+            config.plugins["material/search"].config["pipeline"] = ["stopWordFilter"]
         config.plugins["edition"] = Edition(lang, base)
         config.plugins.on_startup(command="build", dirty=False)
         try:

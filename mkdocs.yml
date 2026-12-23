@@ -130,7 +130,7 @@ nav:
         - CAN FD Shield: 1030012.md
         - OBD-II RF Dev Kit: 1030015.md
         - CAN Bus Shield: 1030016.md
-        - CANBed with Case (ATmega32U4): 1030022.md
+        - CANBed Elite with Case (ATmega32U4): 1030022.md
               
   - Electronics:
         - LoRa E5: lora_e5.md
